@@ -1,10 +1,7 @@
-import React from 'react'
 
-type Props = {}
-
-function Header({}: Props) {
+function Header() {
   return (
-    <div>header</div>
+    <div className='bg-[#AE7EEA]  h-[10vh] mb-6 text-white'>header</div>
   )
 }
 
