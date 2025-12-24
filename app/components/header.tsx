@@ -1,6 +1,6 @@
 function Header() {
   return (
-    <div className="flex  bg-[#AE7EEA]  h-[10vh] mb-6 text-white">
+    <div className="flex  bg-(--purplecolor)  h-[10vh] mb-6 text-white shadow-xl/5">
       <div>
         <img
           className="h-[70%]"

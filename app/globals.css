@@ -1,2 +1,7 @@
 @import "tailwindcss";
 
+
+
+@theme{
+    --purplecolor:#AE7EEA
+}
