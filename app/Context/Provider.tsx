@@ -1,10 +1,18 @@
 "use client";
 
-import { createContext } from "react";
+import { useState } from "react";
+import { TodoContext } from "./Context";
+import type { Task } from "./Context";
 
-export type TodoContextType = {
-  showInput: boolean;
-  setShowInput: React.Dispatch<React.SetStateAction<boolean>>;
-};
+export function TodoProvider({ children }: { children: React.ReactNode }) {
+  const [showInput, setShowInput] = useState<boolean>(false);
+  const [tabtask, setTabtask] = useState<Task[]>([]);
 
-export const TodoContext = createContext<TodoContextType | null>(null);
+  return (
+    <TodoContext.Provider
+      value={{ showInput, setShowInput, tabtask, setTabtask }}
+    >
+      {children}
+    </TodoContext.Provider>
+  );
+}
