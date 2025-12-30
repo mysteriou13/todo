@@ -8,7 +8,7 @@ function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setShowInput,setTabtask, tabtask } = context;
+  const { showInput, setShowInput, setTabtask, tabtask } = context;
 
   /*display or hidden input add  task*/
   function displayInputTash() {
@@ -20,28 +20,28 @@ function Todos() {
   }
 
   /*delete task in tabtask*/
-
-function deletetetask(id:Number){
-  
-  let tabfilter:Task[] = tabtask.filter((task) => task.id !== id);
-  
-  setTabtask(tabfilter)
-
-}
-
+  function deletetetask(id: Number) {
+    let tabfilter: Task[] = tabtask.filter((task) => task.id !== id);
+    setTabtask(tabfilter);
+  }
 
   return (
-    <div className="relative bg-white min-h-100 p-4 flex justify-center items-center">
+    <div className="relative bg-white min-h-100 p-4 flex">
       <div>
-      {tabtask.map((task) => (
-          <div key = {task.id} className=" flex cursor-pointer">
+        {/* liste of o task*/}
+        {tabtask.map((task) => (
+          <div key={task.id} className=" flex w-80  justify-around">
             <div> {task.name}</div>
             <div>
-              <RiDeleteBin6Line  onClick={()=>deletetetask(task.id)}/>
+              <RiDeleteBin6Line
+                className="cursor-pointer"
+                onClick={() => deletetetask(task.id)}
+              />
             </div>
           </div>
-      ))}
-       </div>
+        ))}
+      </div>
+
       <div className="w-full flex items-center justify-center absolute -bottom-5 left-0">
         <Button
           text={
