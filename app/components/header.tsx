@@ -2,7 +2,7 @@
 
 import { AiOutlineMenu } from "react-icons/ai";
 import { useContext, useState } from "react";
-import { TodoContext, Task } from "../Context/Context";
+import { TodoContext, Tasktype } from "../Context/Context";
 import Button from "./button";
 
 function Header() {
@@ -15,7 +15,7 @@ function Header() {
 
   function addTask() {
   
-    const newTask: Task = {
+    const newTask: Tasktype = {
       id: Date.now(),
       name: taskName,
     };

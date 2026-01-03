@@ -1,14 +1,15 @@
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 import { useContext } from "react";
 import { TodoContext } from "../Context/Context";
-import { Task } from "../Context/Context";
+import { Tasktype } from "../Context/Context";
+import Task from "./task";
 import Button from "./button";
-import { RiDeleteBin6Line } from "react-icons/ri";
 function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
   const { showInput, setShowInput, setTabtask, tabtask } = context;
+  const NOTASK = tabtask.length === 0
 
   /*display or hidden input add  task*/
   function displayInputTash() {
@@ -19,28 +20,15 @@ function Todos() {
     }
   }
 
-  /*delete task in tabtask*/
-  function deletetetask(id: Number) {
-    let tabfilter: Task[] = tabtask.filter((task) => task.id !== id);
-    setTabtask(tabfilter);
-  }
-
   return (
-    <div className="relative bg-white min-h-100 p-4 flex">
-      <div>
+    <div className={`relative bg-white min-h-100 p-4 flex flex-col items-center ${NOTASK && "justify-center"}`}>
+   
         {/* liste of o task*/}
+        {NOTASK && <p>There's no task. Add some!</p>}
         {tabtask.map((task) => (
-          <div key={task.id} className=" flex w-80  justify-around">
-            <div> {task.name}</div>
-            <div>
-              <RiDeleteBin6Line
-                className="cursor-pointer"
-                onClick={() => deletetetask(task.id)}
-              />
-            </div>
-          </div>
+           <Task key={task.id} task={task}/>
         ))}
-      </div>
+     
 
       <div className="w-full flex items-center justify-center absolute -bottom-5 left-0">
         <Button
@@ -59,8 +47,6 @@ function Todos() {
           className="rounded-full"
         />
       </div>
-
-      {tabtask.length == -1 && <p>No todos, add some</p>}
     </div>
   );
 }
