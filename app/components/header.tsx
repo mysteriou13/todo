@@ -1,7 +1,7 @@
 "use client";
 
 import { AiOutlineMenu } from "react-icons/ai";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { TodoContext, Tasktype } from "../Context/Context";
 import Button from "./button";
 
@@ -9,19 +9,52 @@ function Header() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setTabtask } = context;
+  const {
+    showInput,
+    setTabtask,
+    idtaskclick,
+    textbutton,
+    setTextbutton,
+    taskName,
+    setTaskName,
+  } = context;
 
-  const [taskName, setTaskName] = useState("");
+
+  useEffect(() => {
+    setTextbutton("add");
+  }, []);
 
   function addTask() {
-  
     const newTask: Tasktype = {
       id: Date.now(),
       name: taskName,
     };
 
-    setTabtask(prev => [...prev, newTask]);
-    setTaskName(""); // vide l'input
+    setTabtask((prev) => [...prev, newTask]);
+  }
+
+  function buttontask(){
+    if(textbutton == 'add'){
+    addTask();
+    }
+
+    if(textbutton == 'edit'){
+     setTextbutton("add")
+    }
+  }  
+
+  function editTaskName(e: React.ChangeEvent<HTMLInputElement>) {
+    if (textbutton) {
+      setTaskName(e.target.value);
+    }
+
+    if (textbutton == "edit") {
+      setTabtask((prevTasks) =>
+        prevTasks.map((task) =>
+          task.id === idtaskclick ? { ...task, name: e.target.value } : task
+        )
+      );
+    }
   }
 
   return (
@@ -33,10 +66,10 @@ function Header() {
             name="task"
             placeholder="something..."
             value={taskName}
-            onChange={(e) => setTaskName(e.target.value)}
+            onChange={(e) => editTaskName(e)}
             className="flex-1 h-full rounded-sm px-4 py-1.5 bg-white text-black outline-0 border-0"
           />
-          <Button text={"Add"} className="shadow-md" onClick={addTask} />
+          <Button text={textbutton} className="shadow-md" onClick={buttontask} />
         </>
       ) : (
         <>

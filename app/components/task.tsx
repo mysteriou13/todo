@@ -8,10 +8,20 @@ import { MdModeEditOutline } from "react-icons/md";
 export default function Task({ task }: { task: Tasktype }) {
   const context = useContext(TodoContext);
   if (!context) return null;
-  const { setTabtask, tabtask } = context;
+  
+  const { setTabtask, tabtask,setIdtaskclick,setTextbutton,setTaskName,taskName } = context;
+
   function deletetetask(id: Number) {
     let tabfilter: Tasktype[] = tabtask.filter((task) => task.id !== id);
     setTabtask(tabfilter);
+  }
+
+  function editTask(){
+
+ setIdtaskclick(task.id)
+ setTextbutton("edit");
+ setTaskName(task.name)
+
   }
 
   // <FaRegCircle />
@@ -19,7 +29,7 @@ export default function Task({ task }: { task: Tasktype }) {
   return (
     <div className="group border flex items-center max-w-3/4  justify-between w-full p-2">
       <FaRegCircleDot />
-
+       
       <p>{task.name}</p>
       <div className="min-w-10">
         <div className="hidden group-hover:flex items-center gap-2">
@@ -28,6 +38,7 @@ export default function Task({ task }: { task: Tasktype }) {
             onClick={() => deletetetask(task.id)}
             />
             <MdModeEditOutline
+            onClick={editTask}
             className="cursor-pointer hover:text-(--purplecolor)"
             />
         </div>
