@@ -41,6 +41,11 @@ function Header() {
         setTaskName("");
         break;
 
+      case "save":
+        setTextbutton("add")
+         setTaskName("")
+        break;
+
       case "edit":
         // Switch to "save" mode so the user can confirm editing
         setTabtask((prevTasks) =>
@@ -58,11 +63,20 @@ function Header() {
   /*udapte task and display  update in real time*/
   function editTaskName(e: React.ChangeEvent<HTMLInputElement>) {
     setTaskName(e.target.value);
+      
+    if(textbutton == "edit"){
+     
+      setTextbutton("save");
+    }
+    
+    if(textbutton == "save"){
     setTabtask((prevTasks) =>
       prevTasks.map((task) =>
         task.id === idtaskclick ? { ...task, name: e.target.value } : task
       )
     );
+  }
+    
   }
 
   return (

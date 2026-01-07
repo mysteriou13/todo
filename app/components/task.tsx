@@ -9,7 +9,7 @@ export default function Task({ task }: { task: Tasktype }) {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { setTabtask, tabtask, setIdtaskclick, setTextbutton, setTaskName } =
+  const { setTabtask, tabtask, setIdtaskclick, textbutton, setTextbutton, setTaskName } =
     context;
 
   function deletetetask(id: Number) {
@@ -19,8 +19,11 @@ export default function Task({ task }: { task: Tasktype }) {
 
   function editTask() {
     setIdtaskclick(task.id);
-    setTextbutton("edit");
+    
     setTaskName(task.name);
+   setTextbutton("edit")
+
+
   }
 
   // <FaRegCircle />
