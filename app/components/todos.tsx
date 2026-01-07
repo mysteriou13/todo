@@ -8,8 +8,8 @@ function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setShowInput, setTabtask, tabtask } = context;
-  const NOTASK = tabtask.length === 0
+  const { showInput, setShowInput, tabtask } = context;
+  const NOTASK = tabtask.length === 0;
 
   /*display or hidden input add  task*/
   function displayInputTash() {
@@ -21,14 +21,16 @@ function Todos() {
   }
 
   return (
-    <div className={`relative bg-white min-h-100 p-4 flex flex-col items-center ${NOTASK && "justify-center"}`}>
-   
-        {/* liste of o task*/}
-        {NOTASK && <p>There's no task. Add some!</p>}
-        {tabtask.map((task) => (
-           <Task key={task.id} task={task}/>
-        ))}
-     
+    <div
+      className={`relative bg-white min-h-100 p-4 flex flex-col items-center ${
+        NOTASK && "justify-center"
+      }`}
+    >
+      {/* liste of o task*/}
+      {NOTASK && <p>There's no task. Add some!</p>}
+      {tabtask.map((task) => (
+        <Task key={task.id} task={task} />
+      ))}
 
       <div className="w-full flex items-center justify-center absolute -bottom-5 left-0">
         <Button

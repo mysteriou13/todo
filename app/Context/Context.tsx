@@ -2,18 +2,26 @@
 
 import { createContext } from "react";
 
-export type Task = {
-  id:number,
+export type Tasktype = {
+  id: number;
   name: string;
 };
 
 export type TodoContextType = {
   showInput: boolean;
   setShowInput: React.Dispatch<React.SetStateAction<boolean>>;
-  
-  tabtask: Task[]; // array of Task objects
-  setTabtask: React.Dispatch<React.SetStateAction<Task[]>>;
 
+  tabtask: Tasktype[]; // array of Task objects
+  setTabtask: React.Dispatch<React.SetStateAction<Tasktype[]>>;
+
+  textbutton: string;
+  setTextbutton: React.Dispatch<React.SetStateAction<string>>;
+
+  taskName: string;
+  setTaskName: React.Dispatch<React.SetStateAction<string>>;
+
+  idtaskclick: number;
+  setIdtaskclick: React.Dispatch<React.SetStateAction<number>>;
 };
 
 export const TodoContext = createContext<TodoContextType | null>(null);

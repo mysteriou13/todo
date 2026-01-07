@@ -1,7 +1,7 @@
 "use client";
 
 import { AiOutlineMenu } from "react-icons/ai";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { TodoContext, Tasktype } from "../Context/Context";
 import Button from "./button";
 
@@ -19,11 +19,11 @@ function Header() {
     setTaskName,
   } = context;
 
-
   useEffect(() => {
     setTextbutton("add");
   }, []);
 
+  /*add new task in todo liste*/
   function addTask() {
     const newTask: Tasktype = {
       id: Date.now(),
@@ -33,28 +33,36 @@ function Header() {
     setTabtask((prev) => [...prev, newTask]);
   }
 
-  function buttontask(){
-    if(textbutton == 'add'){
-    addTask();
-    }
+  /*button task*/
+  function buttontask() {
+    switch (textbutton) {
+      case "add":
+        addTask();
+        setTaskName("");
+        break;
 
-    if(textbutton == 'edit'){
-     setTextbutton("add")
-    }
-  }  
+      case "edit":
+        // Switch to "save" mode so the user can confirm editing
+        setTabtask((prevTasks) =>
+          prevTasks.map((task) =>
+            task.id === idtaskclick ? { ...task, name: taskName } : task
+          )
+        );
+        break;
 
+      default:
+        break;
+    }
+  }
+
+  /*udapte task and display  update in real time*/
   function editTaskName(e: React.ChangeEvent<HTMLInputElement>) {
-    if (textbutton) {
-      setTaskName(e.target.value);
-    }
-
-    if (textbutton == "edit") {
-      setTabtask((prevTasks) =>
-        prevTasks.map((task) =>
-          task.id === idtaskclick ? { ...task, name: e.target.value } : task
-        )
-      );
-    }
+    setTaskName(e.target.value);
+    setTabtask((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === idtaskclick ? { ...task, name: e.target.value } : task
+      )
+    );
   }
 
   return (
@@ -69,7 +77,11 @@ function Header() {
             onChange={(e) => editTaskName(e)}
             className="flex-1 h-full rounded-sm px-4 py-1.5 bg-white text-black outline-0 border-0"
           />
-          <Button text={textbutton} className="shadow-md" onClick={buttontask} />
+          <Button
+            text={textbutton}
+            className="shadow-md"
+            onClick={buttontask}
+          />
         </>
       ) : (
         <>
