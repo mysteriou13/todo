@@ -25,12 +25,22 @@ function Header() {
 
   /*add new task in todo liste*/
   function addTask() {
+    if (!taskName.trim()) return;
+
     const newTask: Tasktype = {
       id: Date.now(),
       name: taskName,
     };
 
     setTabtask((prev) => [...prev, newTask]);
+  }
+  /*update task*/
+  function editionTask() {
+    setTabtask((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === idtaskclick ? { ...task, name: taskName } : task
+      )
+    );
   }
 
   /*button task*/
@@ -42,17 +52,15 @@ function Header() {
         break;
 
       case "save":
-        setTextbutton("add")
-         setTaskName("")
+        setTextbutton("add");
+        setTaskName("");
         break;
 
       case "edit":
         // Switch to "save" mode so the user can confirm editing
-        setTabtask((prevTasks) =>
-          prevTasks.map((task) =>
-            task.id === idtaskclick ? { ...task, name: taskName } : task
-          )
-        );
+        if (!taskName.trim()) return;
+
+        editionTask();
         break;
 
       default:
@@ -61,23 +69,29 @@ function Header() {
   }
 
   /*udapte task and display  update in real time*/
-  function editTaskName(e: React.ChangeEvent<HTMLInputElement>) {
-    setTaskName(e.target.value);
-      
-    if(textbutton == "edit"){
-     
+  function handleTaskName(value: string) {
+    if (!value.trim()) return;
+
+    setTaskName(value);
+
+    if (textbutton == "edit") {
       setTextbutton("save");
     }
-    
-    if(textbutton == "save"){
-    setTabtask((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === idtaskclick ? { ...task, name: e.target.value } : task
-      )
-    );
+
+    if (textbutton == "save") {
+      editionTask();
+    }
   }
-    
-  }
+
+  /*add  task with key enter*/
+  const handleKeyDown = (e: any) => {
+    if (e.key === "Enter") {
+      handleTaskName(e.target.value);
+      if (textbutton == "add") {
+        addTask();
+      }
+    }
+  };
 
   return (
     <div className="p-4 flex h-20 items-center gap-2 justify-between bg-(--purplecolor) text-white">
@@ -88,7 +102,8 @@ function Header() {
             name="task"
             placeholder="something..."
             value={taskName}
-            onChange={(e) => editTaskName(e)}
+            onChange={(e) => handleTaskName(e.target.value)}
+            onKeyDown={(e) => handleKeyDown(e)}
             className="flex-1 h-full rounded-sm px-4 py-1.5 bg-white text-black outline-0 border-0"
           />
           <Button
