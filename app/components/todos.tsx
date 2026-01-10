@@ -8,7 +8,7 @@ function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setShowInput, tabtask } = context;
+  const { showInput, setShowInput, tabtask,setTabtask } = context;
   const NOTASK = tabtask.length === 0;
 
   /*display or hidden input add  task*/
@@ -18,6 +18,12 @@ function Todos() {
     } else {
       setShowInput(true);
     }
+  }
+
+  function emptyalltask(){
+
+    setTabtask([])
+
   }
 
   return (
@@ -48,6 +54,15 @@ function Todos() {
           onClick={displayInputTash}
           className="rounded-full"
         />
+
+   <>
+      { 
+       tabtask.length >= 1 &&(
+      <Button text={"delette all task"} onClick={emptyalltask}/>
+       )
+    }
+    </>
+
       </div>
     </div>
   );

@@ -84,9 +84,9 @@ function Header() {
   }
 
   /*add  task with key enter*/
-  const handleKeyDown = (e: any) => {
+  function  handleKeyDown  (e: React.KeyboardEvent<HTMLInputElement>)  {
     if (e.key === "Enter") {
-      handleTaskName(e.target.value);
+      handleTaskName(e.currentTarget.value);
       if (textbutton == "add") {
         addTask();
       }
