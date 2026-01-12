@@ -8,7 +8,7 @@ function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setShowInput, tabtask,setTabtask } = context;
+  const { showInput, setShowInput, tabtask, setTabtask } = context;
   const NOTASK = tabtask.length === 0;
 
   /*display or hidden input add  task*/
@@ -20,51 +20,63 @@ function Todos() {
     }
   }
 
-  function emptyalltask(){
-
-    setTabtask([])
-
+  function emptyalltask() {
+    setTabtask([]);
   }
 
   return (
-    <div
-      className={`relative bg-white min-h-100 p-4 flex flex-col items-center ${
-        NOTASK && "justify-center"
-      }`}
-    >
-      {/* liste of o task*/}
-      {NOTASK && <p>There's no task. Add some!</p>}
-      {tabtask.map((task) => (
-        <Task key={task.id} task={task} />
-      ))}
+    <>
 
-      <div className="w-full flex items-center justify-center absolute -bottom-5 left-0">
+    <div className="flex justify-evenly">
+      
+      <Button
+        text={
+          showInput ? (
+            <>
+              <IoMdClose /> Hide
+            </>
+          ) : (
+            <>
+              <IoMdAdd size={24} /> New Task
+            </>
+          )
+        }
+        onClick={displayInputTash}
+        className="rounded-full"
+      />
+
+
+
+      {tabtask.length >= 1 && (
         <Button
-          text={
-            showInput ? (
-              <>
-                <IoMdClose /> Hide
-              </>
-            ) : (
-              <>
-                <IoMdAdd size={24} /> New Task
-              </>
-            )
-          }
-          onClick={displayInputTash}
           className="rounded-full"
+          text={"delette all task"}
+          onClick={emptyalltask}
         />
+      )}
 
-   <>
-      { 
-       tabtask.length >= 1 &&(
-      <Button text={"delette all task"} onClick={emptyalltask}/>
-       )
-    }
-    </>
 
-      </div>
     </div>
+
+      <div
+        className={`relative bg-white h-[50vh] p-4 flex flex-col items-center overflow-y-auto ${NOTASK && "justify-center"
+          }`}
+      >
+        {/* liste of o task*/}
+        {NOTASK && (
+          <>
+            <p>There's no task. Add some!</p>
+          </>
+        )}
+        {tabtask.map((task) => (
+          <Task key={task.id} task={task} />
+        ))}
+
+        <div className="w-full flex items-center justify-center absolute -bottom-5 left-0">
+          <></>
+        </div>
+      </div>
+    </>
   );
 }
 

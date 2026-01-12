@@ -70,8 +70,7 @@ function Header() {
 
   /*udapte task and display  update in real time*/
   function handleTaskName(value: string) {
-    if (!value.trim()) return;
-
+  
     setTaskName(value);
 
     if (textbutton == "edit") {
