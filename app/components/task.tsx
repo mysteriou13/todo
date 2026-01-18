@@ -13,7 +13,6 @@ export default function Task({ task }: { task: Tasktype }) {
     setTabtask,
     tabtask,
     setIdtaskclick,
-    textbutton,
     setTextbutton,
     setTaskName,
   } = context;
@@ -21,6 +20,7 @@ export default function Task({ task }: { task: Tasktype }) {
   function deletetetask(id: Number) {
     let tabfilter: Tasktype[] = tabtask.filter((task) => task.id !== id);
     setTabtask(tabfilter);
+    setTextbutton("add")
   }
 
   function editTask() {

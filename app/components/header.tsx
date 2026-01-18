@@ -3,6 +3,7 @@
 import { AiOutlineMenu } from "react-icons/ai";
 import { useContext, useEffect } from "react";
 import { TodoContext, Tasktype } from "../Context/Context";
+
 import Button from "./button";
 
 function Header() {
@@ -38,8 +39,8 @@ function Header() {
   function editionTask() {
     setTabtask((prevTasks) =>
       prevTasks.map((task) =>
-        task.id === idtaskclick ? { ...task, name: taskName } : task
-      )
+        task.id === idtaskclick ? { ...task, name: taskName } : task,
+      ),
     );
   }
 
@@ -52,10 +53,9 @@ function Header() {
         break;
 
       case "save":
-        setTextbutton("add");
-        setTaskName("");
-        break;
+        editionTask();
 
+        break;
       case "edit":
         // Switch to "save" mode so the user can confirm editing
         if (!taskName.trim()) return;
@@ -70,27 +70,30 @@ function Header() {
 
   /*udapte task and display  update in real time*/
   function handleTaskName(value: string) {
-  
     setTaskName(value);
 
-    if (textbutton == "edit") {
-      setTextbutton("save");
-    }
-
-    if (textbutton == "save") {
-      editionTask();
+    switch (textbutton) {
+      case "edit":
+        setTextbutton("save");
+        break;
     }
   }
 
   /*add  task with key enter*/
-  function  handleKeyDown  (e: React.KeyboardEvent<HTMLInputElement>)  {
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {
       handleTaskName(e.currentTarget.value);
-      if (textbutton == "add") {
+      if (textbutton == "add" || textbutton == "save") {
         addTask();
       }
     }
-  };
+  }
+
+  /*cancel edit task*/
+  function cancelEditTask() {
+    setTextbutton("add");
+    setTaskName("");
+  }
 
   return (
     <div className="p-4 flex h-20 items-center gap-2 justify-between bg-(--purplecolor) text-white">
@@ -110,6 +113,14 @@ function Header() {
             className="shadow-md"
             onClick={buttontask}
           />
+
+          {textbutton == "save" && (
+            <Button
+              text={"cancel"}
+              className="shadow-md"
+              onClick={cancelEditTask}
+            />
+          )}
         </>
       ) : (
         <>

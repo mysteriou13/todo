@@ -8,7 +8,8 @@ function Todos() {
   const context = useContext(TodoContext);
   if (!context) return null;
 
-  const { showInput, setShowInput, tabtask, setTabtask } = context;
+  const { showInput, setShowInput, tabtask, setTextbutton, setTabtask } =
+    context;
   const NOTASK = tabtask.length === 0;
 
   /*display or hidden input add  task*/
@@ -22,41 +23,36 @@ function Todos() {
 
   function emptyalltask() {
     setTabtask([]);
+    setTextbutton("add");
   }
 
   return (
     <>
-
-    <div className="flex justify-evenly">
-      
-      <Button
-        text={
-          showInput ? (
-            <>
-              <IoMdClose /> Hide
-            </>
-          ) : (
-            <>
-              <IoMdAdd size={24} /> New Task
-            </>
-          )
-        }
-        onClick={displayInputTash}
-        className="rounded-full"
-      />
-
-
-
-      {tabtask.length >= 1 && (
+      <div className="flex justify-evenly">
         <Button
+          text={
+            showInput ? (
+              <>
+                <IoMdClose /> Hide
+              </>
+            ) : (
+              <>
+                <IoMdAdd size={24} /> New Task
+              </>
+            )
+          }
+          onClick={displayInputTash}
           className="rounded-full"
-          text={"delette all task"}
-          onClick={emptyalltask}
         />
-      )}
 
-
-    </div>
+        {tabtask.length >= 1 && (
+          <Button
+            className="rounded-full"
+            text={"delette all task"}
+            onClick={emptyalltask}
+          />
+        )}
+      </div>
 
       <div
         className={`relative bg-white h-[50vh] p-4 flex flex-col items-center overflow-y-auto ${NOTASK && "justify-center"
